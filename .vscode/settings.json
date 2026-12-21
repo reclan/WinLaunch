@@ -1,0 +1,5 @@
+{
+  "dotnet.defaultSolution": "WinLaunch.slnx",
+  "files.exclude": { "**/bin": true, "**/obj": true },
+  "search.exclude": { "**/bin": true, "**/obj": true, ".codex-home": true }
+}

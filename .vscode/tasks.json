@@ -1,0 +1,76 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Shared Skills: Update workspace extension",
+      "type": "process",
+      "command": "/bin/sh",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "args": [
+        "-ceu",
+        "if [ -x /usr/local/bin/update-shared-skills-extension ]; then exec /usr/local/bin/update-shared-skills-extension; fi\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\ncd \"$work\"\ngit init -q\nexport GIT_TERMINAL_PROMPT=0\ntimeout 90 git fetch -q --no-tags --depth=1 keenteam@vs-ssh.visualstudio.com:v3/keenteam/AI%20Tools/agent-skills cf33508468b046a7e0fc6001308bbb31d108072e\ntest \"$(git rev-parse FETCH_HEAD)\" = cf33508468b046a7e0fc6001308bbb31d108072e\ngit show FETCH_HEAD:src/install-skills/update_extension.py > update_extension.py\ngit show FETCH_HEAD:scripts/extension_feed.py > extension_feed.py\npython3 -Es update_extension.py"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "echo Open this project in WSL or a Linux Dev Container to update Shared Skills."
+        ]
+      },
+      "osx": {
+        "command": "/bin/echo",
+        "args": [
+          "Open this project in a Linux Dev Container to update Shared Skills."
+        ]
+      }
+    },
+    {
+      "label": "WinLaunch: Build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "WinLaunch.slnx",
+        "-c",
+        "Debug"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "WinLaunch: Core checks",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "tests/WinLaunch.Core.Tests"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "test"
+    },
+    {
+      "label": "WinLaunch: UI smoke",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        "tests/WinLaunch.UI.Smoke/Run.ps1"
+      ],
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

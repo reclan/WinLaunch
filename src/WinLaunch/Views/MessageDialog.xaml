@@ -1,0 +1,5 @@
+<ContentDialog x:Class="WinLaunch.Views.MessageDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="{Binding Title}" PrimaryButtonText="{Binding Confirm}" CloseButtonText="{Binding Close}" DefaultButton="Close" RequestedTheme="Dark">
+  <TextBlock Text="{Binding Message}" TextWrapping="Wrap" MaxWidth="480" />
+</ContentDialog>

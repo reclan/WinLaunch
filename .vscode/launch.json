@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "WinLaunch: WinUI preview",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "WinLaunch: Build",
+      "program": "${workspaceFolder}/src/WinLaunch/bin/Debug/net10.0-windows10.0.26100.0/win-x64/WinLaunch.exe",
+      "args": ["--preview"],
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole"
+    }
+  ]
+}

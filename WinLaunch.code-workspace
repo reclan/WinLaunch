@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "WinLaunch",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.preferCSharpExtension": true
+  }
+}

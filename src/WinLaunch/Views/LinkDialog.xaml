@@ -1,0 +1,10 @@
+<ContentDialog x:Class="WinLaunch.Views.LinkDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="{Binding Text[AddLink]}" PrimaryButtonText="{Binding Text[Add]}" CloseButtonText="{Binding Text[Cancel]}"
+  PrimaryButtonClick="AddClicked" DefaultButton="Primary" RequestedTheme="Dark">
+  <StackPanel Spacing="12" MinWidth="380">
+    <TextBox Header="{Binding Text[Address]}" PlaceholderText="https://example.com" Text="{Binding Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="LinkAddress" />
+    <TextBox Header="{Binding Text[Name]}" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="LinkName" />
+    <TextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+  </StackPanel>
+</ContentDialog>

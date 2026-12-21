@@ -1,0 +1,106 @@
+<ContentDialog x:Class="WinLaunch.Views.SettingsDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="{Binding Text[Settings]}" PrimaryButtonText="{Binding Text[Save]}" CloseButtonText="{Binding Text[Cancel]}"
+  DefaultButton="Primary" RequestedTheme="Dark" PrimaryButtonClick="SaveClicked" AutomationProperties.AutomationId="SettingsDialog">
+  <ContentDialog.Resources>
+    <x:Double x:Key="ContentDialogMaxWidth">1000</x:Double>
+    <x:Double x:Key="ContentDialogMaxHeight">780</x:Double>
+    <Style x:Key="SectionHeading" TargetType="TextBlock"><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,14,0,2"/></Style>
+    <Style TargetType="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+  </ContentDialog.Resources>
+  <Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <NavigationView x:Name="Navigation" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" IsPaneToggleButtonVisible="False" OpenPaneLength="188" IsPaneOpen="True" CompactModeThresholdWidth="0" ExpandedModeThresholdWidth="0" SelectionChanged="SectionChanged" AutomationProperties.AutomationId="SettingsNavigation">
+      <NavigationView.MenuItems>
+        <NavigationViewItem x:Name="GeneralItem" Content="{Binding Text[General]}" Icon="Setting" Tag="General" AutomationProperties.AutomationId="SettingsGeneral" />
+        <NavigationViewItem x:Name="ActivationItem" Content="{Binding Text[Activation]}" Icon="Play" Tag="Activation" AutomationProperties.AutomationId="SettingsActivation" />
+        <NavigationViewItem x:Name="AppearanceItem" Content="{Binding Text[Appearance]}" Icon="Highlight" Tag="Appearance" AutomationProperties.AutomationId="SettingsAppearance" />
+        <NavigationViewItem x:Name="AboutItem" Content="{Binding Text[About]}" Icon="Help" Tag="About" AutomationProperties.AutomationId="SettingsAbout" />
+      </NavigationView.MenuItems>
+      <Grid>
+        <ScrollViewer x:Name="GeneralPage" Visibility="Visible" Padding="24,0,16,0" AutomationProperties.AutomationId="GeneralPage"><StackPanel Spacing="14" Padding="0,0,0,24">
+          <TextBlock Text="{Binding Text[WindowAndMonitors]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[OpenOnTheMonitorWithThePointer]}" IsOn="{Binding OpenOnActiveDesktop, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="OpenOnActiveDesktop" />
+          <ComboBox Header="{Binding Text[Monitor]}" ItemsSource="{Binding Monitors}" SelectedIndex="{Binding ScreenIndex, Mode=TwoWay}" IsEnabled="{Binding SelectMonitor}" AutomationProperties.AutomationId="MonitorSelector" />
+          <ToggleSwitch Header="{Binding Text[CoverTheTaskbar]}" IsOn="{Binding FillScreen, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="FillScreen" />
+          <ToggleSwitch Header="{Binding Text[KeepTheLauncherOnTheDesktop]}" IsOn="{Binding DeskMode, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="DeskMode" />
+          <ToggleSwitch Header="{Binding Text[DoNotActivateOverFullscreenApplications]}" IsOn="{Binding BlockOnFullscreen, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="BlockOnFullscreen" />
+          <ToggleSwitch Header="{Binding Text[StartWithWindows]}" IsOn="{Binding Autostart, Mode=TwoWay}" IsEnabled="{Binding CanChangeSystemSettings}" AutomationProperties.AutomationId="AutostartToggle" />
+          <ComboBox Header="{Binding Text[Language]}" ItemsSource="{Binding Languages}" SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}" AutomationProperties.AutomationId="LanguageSelector" />
+          <TextBlock Text="{Binding Text[Items]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[SortItemsAlphabetically]}" IsOn="{Binding SortItemsAlphabetically, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="SortItemsAlphabetically" />
+          <ToggleSwitch Header="{Binding Text[ShowFoldersFirst]}" IsOn="{Binding SortFoldersFirst, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="SortFoldersFirst" />
+          <ToggleSwitch Header="{Binding Text[SortOnlyFolderContents]}" IsOn="{Binding SortFolderContentsOnly, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="SortFolderContentsOnly" />
+          <ToggleSwitch Header="{Binding Text[AllowEmptyPositionsInTheGrid]}" IsOn="{Binding FreeItemPlacement, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="FreeItemPlacement" />
+          <ToggleSwitch Header="{Binding Text[HoldAnItemBeforeDragging]}" IsOn="{Binding TabletMode, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="TabletMode" />
+          <ToggleSwitch Header="{Binding Text[AutomaticallyAddNewDesktopShortcuts]}" IsOn="{Binding WatchForDesktopLinks, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="WatchForDesktopLinks" />
+          <ToggleSwitch Header="{Binding Text[RemoveDesktopShortcutsAfterCopyingThem]}" IsOn="{Binding DeleteDesktopLinksAfterAdding, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="DeleteDesktopLinksAfterAdding" IsEnabled="{Binding WatchForDesktopLinks}"/>
+          <Button Content="{Binding Text[ImportStartMenu]}" Command="{Binding ImportCommand}" AutomationProperties.AutomationId="SettingsImportApps" />
+          <CheckBox Content="{Binding Text[ConfirmRemovalOfAllItemsFromWinLaunch]}" IsChecked="{Binding ConfirmClear, Mode=TwoWay}" AutomationProperties.AutomationId="ConfirmClearItems" />
+          <Button Content="{Binding Text[ClearAllItems]}" Command="{Binding ClearCommand}" AutomationProperties.AutomationId="ClearItemsButton" />
+          <TextBlock Text="{Binding Text[DataAndBackups]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[PortableModeDataBesideTheApplication]}" IsOn="{Binding Portable, Mode=TwoWay}" IsEnabled="{Binding CanChangeSystemSettings}" AutomationProperties.AutomationId="PortableToggle" />
+          <TextBlock Text="{Binding DataDirectory}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Opacity="0.7" />
+          <Button Content="{Binding Text[SaveBackup]}" Command="{Binding BackupCommand}" AutomationProperties.AutomationId="ExportItemsButton" />
+          <CheckBox Content="{Binding Text[ReplaceCurrentDataWithABackup]}" IsChecked="{Binding ConfirmRestore, Mode=TwoWay}" />
+          <Button Content="{Binding Text[RestoreBackup]}" Command="{Binding RestoreCommand}" AutomationProperties.AutomationId="ImportItemsButton" />
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="ActivationPage" Visibility="Collapsed" Padding="24,0,16,0" AutomationProperties.AutomationId="ActivationPage"><StackPanel Spacing="14" Padding="0,0,0,24">
+          <TextBlock Text="{Binding Text[KeyboardShortcut]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[EnableKeyboardShortcut]}" IsOn="{Binding HotKeyEnabled, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotKeyEnabled" />
+          <StackPanel Orientation="Horizontal" Spacing="16"><CheckBox Content="Ctrl" IsChecked="{Binding HotControl, Mode=TwoWay}" /><CheckBox Content="Alt" IsChecked="{Binding HotAlt, Mode=TwoWay}" /><CheckBox Content="Shift" IsChecked="{Binding HotShift, Mode=TwoWay}" /><CheckBox Content="Win" IsChecked="{Binding HotWin, Mode=TwoWay}" /></StackPanel>
+          <TextBox Header="{Binding Text[KeyTabSpaceAZF1F24]}" Text="{Binding HotKeyExtend, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="HotkeyField" />
+          <ToggleSwitch Header="{Binding Text[UseTheWindowsKey]}" IsOn="{Binding WindowsKeyActivationEnabled, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="WindowsKeyActivationEnabled" />
+          <ToggleSwitch Header="{Binding Text[DoubleTapCtrl]}" IsOn="{Binding DoubleTapCtrlActivationEnabled, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="DoubleTapCtrlActivationEnabled" />
+          <ToggleSwitch Header="{Binding Text[DoubleTapAlt]}" IsOn="{Binding DoubleTapAltActivationEnabled, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="DoubleTapAltActivationEnabled" />
+          <TextBlock Text="{Binding Text[HotCorners]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[EnableHotCorners]}" IsOn="{Binding HotCornersEnabled, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotCornersEnabled" />
+          <ToggleSwitch Header="{Binding Text[TopLeft]}" IsOn="{Binding HotTopLeft, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotTopLeft" />
+          <ToggleSwitch Header="{Binding Text[TopRight]}" IsOn="{Binding HotTopRight, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotTopRight" />
+          <ToggleSwitch Header="{Binding Text[BottomLeft]}" IsOn="{Binding HotBottomLeft, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotBottomLeft" />
+          <ToggleSwitch Header="{Binding Text[BottomRight]}" IsOn="{Binding HotBottomRight, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="HotBottomRight" />
+          <NumberBox Header="{Binding Text[DelaySeconds]}" Value="{Binding HotCornerDelay, Mode=TwoWay}" Minimum="0" Maximum="3" SmallChange="0.1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="HotCornerDelay" />
+          <TextBlock Text="{Binding Text[MouseAndVoice]}" Style="{StaticResource SectionHeading}" />
+          <ComboBox Header="{Binding Text[MiddleMouseButton]}" ItemsSource="{Binding MouseOptions}" SelectedIndex="{Binding MouseIndex, Mode=TwoWay}" />
+          <ToggleSwitch Header="{Binding Text[VoiceActivationHeyWinLaunch]}" IsOn="{Binding VoiceActivation, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="VoiceActivation" />
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="AppearancePage" Visibility="Collapsed" Padding="24,0,16,0" AutomationProperties.AutomationId="AppearancePage"><StackPanel Spacing="14" Padding="0,0,0,24">
+          <TextBlock Text="{Binding Text[Grid]}" Style="{StaticResource SectionHeading}" />
+          <NumberBox Header="{Binding Text[Columns]}" Value="{Binding Columns, Mode=TwoWay}" Minimum="2" Maximum="16" SmallChange="1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="Columns" />
+          <NumberBox Header="{Binding Text[Rows]}" Value="{Binding Rows, Mode=TwoWay}" Minimum="1" Maximum="12" SmallChange="1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="Rows" />
+          <NumberBox Header="{Binding Text[FolderColumns]}" Value="{Binding FolderColumns, Mode=TwoWay}" Minimum="2" Maximum="16" SmallChange="1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="FolderColumns" />
+          <NumberBox Header="{Binding Text[FolderRows]}" Value="{Binding FolderRows, Mode=TwoWay}" Minimum="1" Maximum="12" SmallChange="1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="FolderRows" />
+          <NumberBox Header="{Binding Text[IconScale]}" Value="{Binding IconSize, Mode=TwoWay}" Minimum="0.5" Maximum="2.2" SmallChange="0.1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="IconSize" />
+          <ToggleSwitch Header="{Binding Text[ShowAppNames]}" IsOn="{Binding ShowItemIconText, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="ShowItemIconText" />
+          <ToggleSwitch Header="{Binding Text[ShowFolderNames]}" IsOn="{Binding ShowFolderIconText, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="ShowFolderIconText" />
+          <TextBlock Text="{Binding Text[Colors]}" Style="{StaticResource SectionHeading}" />
+          <TextBlock Text="{Binding Text[LabelColor]}" />
+          <ColorPicker Color="{Binding IconTextColor, Mode=TwoWay}" IsAlphaEnabled="True" IsHexInputVisible="True" IsMoreButtonVisible="True" IsColorChannelTextInputVisible="False" Width="350" HorizontalAlignment="Left" AutomationProperties.AutomationId="IconTextColor" />
+          <TextBlock Text="{Binding Text[LabelShadowColor]}" />
+          <ColorPicker Color="{Binding IconTextShadowColor, Mode=TwoWay}" IsAlphaEnabled="True" IsHexInputVisible="True" IsMoreButtonVisible="True" IsColorChannelTextInputVisible="False" Width="350" HorizontalAlignment="Left" AutomationProperties.AutomationId="IconTextShadowColor" />
+          <NumberBox Header="{Binding Text[ShadowOpacity]}" Value="{Binding IconShadowOpacity, Mode=TwoWay}" Minimum="0" Maximum="1" SmallChange="0.1" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="IconShadowOpacity" />
+          <TextBlock Text="{Binding Text[Background]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[DesktopAcrylic]}" IsOn="{Binding UseAcrylic, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="UseAcrylic" />
+          <ToggleSwitch Header="{Binding Text[UseABlurredSystemBackdrop]}" IsOn="{Binding UseAeroBlur, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="UseAeroBlur" />
+          <NumberBox Header="{Binding Text[BackgroundDimming]}" Value="{Binding BackgroundTransparency, Mode=TwoWay}" Minimum="0" Maximum="1" SmallChange="0.05" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="BackgroundTransparency" />
+          <NumberBox Header="{Binding Text[BackgroundImageBlur]}" Value="{Binding BackgroundBlurRadius, Mode=TwoWay}" Minimum="0" Maximum="1" SmallChange="0.05" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="BackgroundBlurRadius" />
+          <ToggleSwitch Header="{Binding Text[UseACustomBackgroundImage]}" IsOn="{Binding UseCustomBackground, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="UseCustomBackground" />
+          <Button Content="{Binding Text[ChooseBackground]}" Command="{Binding ChooseBackgroundCommand}" AutomationProperties.AutomationId="ChooseBackgroundButton" />
+          <TextBlock Text="{Binding Text[Controls]}" Style="{StaticResource SectionHeading}" />
+          <ToggleSwitch Header="{Binding Text[ShowTheAddButton]}" IsOn="{Binding ExtensionIconVisible, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="ExtensionIconVisible" />
+          <ToggleSwitch Header="{Binding Text[ShowSearch]}" IsOn="{Binding SearchBarVisible, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="SearchBarVisible" />
+          <ToggleSwitch Header="{Binding Text[ShowPageNavigation]}" IsOn="{Binding PageIndicatorsVisible, Mode=TwoWay}" OnContent="{Binding Text[On]}" OffContent="{Binding Text[Off]}" AutomationProperties.AutomationId="PageIndicatorsVisible" />
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="AboutPage" Visibility="Collapsed" Padding="24,0,16,0" AutomationProperties.AutomationId="AboutPage"><StackPanel Spacing="14" Padding="0,0,0,24">
+          <TextBlock Text="{Binding Text[WinLaunch]}" Style="{StaticResource SectionHeading}" />
+          <TextBlock Text="{Binding Version}" FontSize="18" />
+          <TextBlock Text="{Binding Text[YourAppsOneGestureAway]}" TextWrapping="Wrap" />
+          <Button Content="{Binding Text[WinLaunchWebsite]}" Command="{Binding WebsiteCommand}" AutomationProperties.AutomationId="WebsiteButton" />
+          <Button Content="{Binding Text[OpenDataDirectory]}" Command="{Binding OpenDataCommand}" AutomationProperties.AutomationId="DataDirectoryButton" />
+          <Button Content="{Binding Text[ExitWinLaunch]}" Command="{Binding ExitCommand}" AutomationProperties.AutomationId="ExitButton" />
+        </StackPanel></ScrollViewer>
+      </Grid>
+    </NavigationView>
+    <TextBlock Grid.Row="1" Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.AutomationId="SettingsStatus" />
+  </Grid>
+</ContentDialog>
