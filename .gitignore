@@ -336,3 +336,7 @@ WinLaunch/WinLaunch.blackchain
 
 # Local Codex configuration, credentials, and conversation history.
 /.codex-home/
+
+# Local VS Code profile, migration backups and portable WinLaunch data.
+/.local/
+/Portable/

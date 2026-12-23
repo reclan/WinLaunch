@@ -60,6 +60,12 @@ dotnet publish src/WinLaunch -c Release -r win-x64 --self-contained true -o arti
 
 Distribute the whole output directory. It includes both the .NET and Windows App SDK runtimes; no MSIX registration is needed.
 
+## Portable mode
+
+Copy the published files to `Portable` and create `Portable\Data` beside `WinLaunch.exe` before starting it. The launcher reads settings, items, themes and cached icons from this directory when it has no `.installed` marker. Close WinLaunch before moving the folder. Keep the whole folder together and update Windows shortcuts and autostart if its location changes. Projects and external applications still need to exist at their configured locations.
+
+For development, `Open-Workspace.vbs` opens the workspace with a repository-local VS Code profile in `.local\VSCode` and a separate Codex home in `.codex-home`.
+
 ## Windows installer
 
 ```powershell

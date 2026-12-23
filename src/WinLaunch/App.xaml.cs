@@ -36,7 +36,8 @@ public partial class App : Application
         try
         {
             var options = AppOptions.Parse(Environment.GetCommandLineArgs().Skip(1).ToArray());
-            var identity = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(options.DataDirectory.ToUpperInvariant())))[..20];
+            var instancePath = GetInstancePath(options.DataDirectory);
+            var identity = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(instancePath.ToUpperInvariant())))[..20];
             var pipeName = "WinLaunch.WinUI." + identity;
             instance = new Mutex(true, "Local\\" + pipeName, out var first);
             if (!first)
@@ -66,6 +67,26 @@ public partial class App : Application
             NativeMethods.MessageBox(0, ex.Message, "WinLaunch", 0x10);
             Environment.ExitCode = 1; Exit();
         }
+    }
+
+    // A portable copy may be opened through a junction or its physical path.
+    // Use the same mutex and pipe for both, without changing the configured data path.
+    private static string GetInstancePath(string directory)
+    {
+        var path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+        try
+        {
+            for (DirectoryInfo? parent = new(path); parent != null; parent = parent.Parent)
+            {
+                if (parent.LinkTarget == null || parent.ResolveLinkTarget(true) is not { } target) continue;
+                return Path.GetFullPath(Path.GetRelativePath(parent.FullName, path), target.FullName);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // A parent can deny metadata access while the data directory is usable.
+        }
+        return path;
     }
 
     private async Task ListenAsync(string name)

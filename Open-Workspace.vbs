@@ -8,7 +8,7 @@ Set files = CreateObject("Scripting.FileSystemObject")
 root = files.GetParentFolderName(WScript.ScriptFullName)
 workspace = files.BuildPath(root, "WinLaunch.code-workspace")
 codexHome = files.BuildPath(root, ".codex-home")
-editorData = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\WinLaunch\VSCodeUserData")
+editorData = files.BuildPath(root, ".local\VSCode")
 editor = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe")
 extensions = shell.ExpandEnvironmentStrings("%USERPROFILE%\.vscode\extensions")
 
